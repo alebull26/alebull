@@ -1,0 +1,36 @@
+
+import random
+
+choices = ["rock", "paper", "scissors"]
+
+play_again = "yes"
+
+while play_again == "yes":
+
+    computer = random.choice(choices)
+
+    print("\n=== ROCK PAPER SCISSORS ===")
+    print("Choose: rock, paper, or scissors")
+
+    player = input("Your choice: ").lower()
+
+    print("Computer chose:", computer)
+
+    if player not in choices:
+        print("Invalid choice!")
+
+    elif player == computer:
+        print("It's a tie!")
+
+    elif (player == "rock" and computer == "scissors") or \
+         (player == "paper" and computer == "rock") or \
+         (player == "scissors" and computer == "paper"):
+
+        print("You win!")
+
+    else:
+        print("You lose!")
+
+    play_again = input("\nPlay again? (yes/no): ").lower()
+
+print("\nThanks for playing!")
